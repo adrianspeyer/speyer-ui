@@ -4,6 +4,28 @@ All notable changes to the Speyer UI System are documented here.
 
 ---
 
+## [3.5.4] — 2026-12-24
+
+Accessibility patch. Focus rings and high-contrast mode are visibly different after this update; no class names or JavaScript APIs change.
+
+### Fixed
+
+- **Focus rings now meet WCAG 1.4.11 (3:1, AA).** Component focus outlines used `--sui-blue-soft`, which reached only 1.22:1 on white and 1.41–1.85:1 in dark mode. They now use `--sui-blue-focus`: at least 4.7:1 on light surfaces and 5.7:1 on dark ones. The demo's third-party recipes are updated too; copy them again if you use them.
+- **High-contrast mode no longer makes text on soft blue unreadable.** `prefers-contrast: more` replaced `--sui-blue-soft` with a saturated blue, which dropped "New" badges and active step numbers to about 2:1 or lower. The token now keeps its normal value.
+- Inputs and selects show a focus outline in forced-colours mode, and a full-strength ring in high-contrast mode.
+
+### Changed
+
+- The light value of `--sui-blue-focus` is now `#2563EB` (was `#93C5FD`). Button and pagination hover borders use the same token, so they are darker in light mode. If you override this token, check that your value keeps 3:1 against your backgrounds.
+
+### Tooling
+
+- Preflight now fails, rather than warns, on focus-ring contrast. It also checks the high-contrast overrides and rejects outlines drawn with a `-soft` token. Added three regression tests.
+- Committed `package-lock.json` for reproducible builds; use `npm ci`. Updated SVGO to 4.1.0 (development only).
+- Release validation: 21 tests, 127 preflight checks with no advisories, 3,192 icon checks, and 94 Chromium browser checks passed, plus keyboard-focus checks in normal, high-contrast and forced-colours modes. Axe reported zero violations and eight incomplete contrast-rule results requiring manual review.
+
+---
+
 ## [3.5.3] — 2026-11-16
 
 ### Fixed

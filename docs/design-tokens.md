@@ -35,7 +35,7 @@ Primary action colour used for buttons, links, focus rings, and active states.
 | `--sui-blue-active` | `#1E40AF` | `#2563EB` | Active/pressed state |
 | `--sui-blue-strong` | `#1D4ED8` | `#93C5FD` | Text on blue-soft backgrounds |
 | `--sui-blue-soft` | `#DBEAFE` | `#1E3A8A` | Subtle blue backgrounds |
-| `--sui-blue-focus` | `#93C5FD` | `#60A5FA` | Focus ring colour |
+| `--sui-blue-focus` | `#2563EB` | `#60A5FA` | Focus rings and button hover borders |
 
 **Brand colour warning:** Semantic tokens like `--sui-blue-primary` shift between themes. Do NOT use them for logos or brand marks. Hardcode brand colours or use a custom property: `--app-brand: #1a1a2e`.
 
@@ -196,7 +196,7 @@ When `prefers-contrast: more` is active, SUI adjusts these tokens automatically:
 
 - Muted/secondary text darkens for readability
 - Borders thicken to 2px
-- Focus rings thicken to 4px
-- Blue-soft intensifies
+- Focus rings on links, buttons and tabs thicken to 4px
+- Light-mode focus rings darken
 
 No configuration needed. Works in both light and dark modes.

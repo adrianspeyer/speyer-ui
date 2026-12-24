@@ -83,3 +83,28 @@ for (const mirror of mirrors) {
     });
   });
 }
+
+const contrastRegressions = [
+  ['a focus ring token below 3:1', 'sui-tokens.css',
+    /--sui-blue-focus: +#2563EB;/, '--sui-blue-focus: #93C5FD;', 'focus ring on card'],
+  ['a focus outline drawn with a soft background token', 'sui-components.css',
+    'outline: 3px solid var(--sui-blue-focus)', 'outline: 3px solid var(--sui-blue-soft)', 'outline uses a -soft token'],
+  ['high-contrast overrides that make soft-background text unreadable', 'sui-tokens.css',
+    /(@media \(prefers-contrast: more\) \{\s*:root \{)/, '$1 --sui-blue-soft: #2563EB;', 'blue -strong/-soft (high contrast)']
+];
+for (const [name, target, find, replacement, message] of contrastRegressions) {
+  test(`preflight rejects ${name}`, () => {
+    const file = path.join(fixture, target);
+    const original = fs.readFileSync(file, 'utf8');
+    const changed = original.replace(find, replacement);
+    assert.notEqual(changed, original);
+    try {
+      fs.writeFileSync(file, changed);
+      const result = runPreflight();
+      assert.equal(result.status, 1, result.stdout + result.stderr);
+      assert.ok(result.stdout.includes(message), result.stdout);
+    } finally {
+      fs.writeFileSync(file, original);
+    }
+  });
+}

@@ -210,6 +210,7 @@ Key ratios:
 | Success strong on success soft | 4.8:1 | 6.5:1 | AA |
 | Error strong on error soft | 5.9:1 | 5.8:1 | AA |
 | White on primary button | 5.2:1 | 5.2:1 | AA |
+| Focus ring on card | 5.2:1 | 6.6:1 | AA (3:1) |
 
 Full contrast tables with every token pair are in the [README](../README.md#accessibility).
 
@@ -235,8 +236,8 @@ When `prefers-contrast: more` is set at the OS level:
 
 - `--sui-text-muted` and `--sui-text-secondary` darken for increased readability
 - Borders on cards, inputs, and outline buttons thicken to 2px
-- Focus ring outlines thicken to 4px
-- Focus ring colours intensify
+- Focus ring outlines on links, buttons and tabs thicken to 4px
+- Light-mode focus rings darken; inputs and selects get a full-strength ring
 
 Works in both light and dark modes. No configuration needed.
 
@@ -244,11 +245,13 @@ Works in both light and dark modes. No configuration needed.
 
 ## Focus Indicators
 
+Every focus ring uses `--sui-blue-focus`, which meets the 3:1 minimum of WCAG 1.4.11 (Non-text Contrast, AA) on every SUI surface in both themes. Preflight fails if it drops below that. Use the same token for custom components; `--sui-blue-soft` is a background colour and is too faint for a ring.
+
 Icon buttons use `:focus-visible` (not `:focus`) — the outline appears for keyboard navigation only, not mouse clicks:
 
 ```css
 .sui-icon-btn:focus-visible {
-  outline: 2px solid var(--sui-blue-focus, #60a5fa);
+  outline: 2px solid var(--sui-blue-focus, #2563eb);
   outline-offset: 2px;
 }
 ```

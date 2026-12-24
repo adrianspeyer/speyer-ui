@@ -167,24 +167,24 @@ function checkContrast() {
     ['--sui-text-inverse',   '--sui-btn-success-bg',      'stepper complete',   4.5],
   ];
 
-  // Advisory: Focus ring visibility — 3:1 is WCAG 2.4.11 (AAA), not 2.4.7 (AA).
-  // SUI uses 3px outline at 2px offset — visible through width, not just contrast.
-  // Same approach as Material, Primer, Radix. Kept for awareness, not compliance.
+  // P4: Focus rings — author-styled focus indicators need 3:1 against adjacent
+  // colours under WCAG 1.4.11 Non-text Contrast (AA).
   const FOCUS = [
-    ['--sui-blue-soft', '--sui-bg-card',     'focus ring on card',     3.0],
-    ['--sui-blue-soft', '--sui-bg-primary',  'focus ring on bg',       3.0],
-    ['--sui-blue-soft', '--sui-bg-elevated', 'focus ring on elevated', 3.0],
+    ['--sui-blue-focus', '--sui-bg-card',     'focus ring on card',     3.0],
+    ['--sui-blue-focus', '--sui-bg-primary',  'focus ring on bg',       3.0],
+    ['--sui-blue-focus', '--sui-bg-elevated', 'focus ring on elevated', 3.0],
+    ['--sui-blue-focus', '--sui-blue-soft',   'focus ring on selected', 3.0],
   ];
 
   const groups = [
     ['P1 Soft backgrounds',  SOFT,        'error'],
     ['P2 Text readability',  TEXT,        'error'],
     ['P3 Interactive',       INTERACTIVE, 'error'],
-    ['P4 Focus visibility',  FOCUS,       'warn'],
+    ['P4 Focus visibility',  FOCUS,       'error'],
   ];
 
   for (const [name, pairs, level] of groups) {
-    console.log(`     ${name}${level === 'warn' ? ' (advisory — AAA)' : ''}`);
+    console.log(`     ${name}`);
     for (const [fg, bg, label, threshold] of pairs) {
       if (light[fg] && light[bg])
         testPair(light[fg], light[bg], label, threshold, 'light', level);
@@ -192,6 +192,34 @@ function checkContrast() {
         testPair(dark[fg], dark[bg], label, threshold, 'dark', level);
     }
   }
+
+  // prefers-contrast overrides must not make any pair fall below its threshold.
+  console.log('     P5 High-contrast overrides');
+  const highContrastAt = css.indexOf('@media (prefers-contrast: more)');
+  if (highContrastAt === -1) {
+    fail('sui-tokens.css: missing prefers-contrast overrides');
+  } else {
+    const block = css.slice(highContrastAt);
+    const lightMore = { ...light, ...parseTokens(block, ':root {') };
+    const darkMore = { ...dark, ...parseTokens(block, '[data-theme="dark"]') };
+    for (const [fg, bg, label, threshold] of [...SOFT, ...TEXT, ...FOCUS]) {
+      if (lightMore[fg] && lightMore[bg])
+        testPair(lightMore[fg], lightMore[bg], `${label} (high contrast)`, threshold, 'light');
+      if (darkMore[fg] && darkMore[bg])
+        testPair(darkMore[fg], darkMore[bg], `${label} (high contrast)`, threshold, 'dark');
+    }
+  }
+
+  // The -soft tokens are backgrounds; as an outline they are nearly invisible.
+  let faintRings = 0;
+  for (const file of ['sui-components.css', 'sui-icons.css', 'index.html', 'icons.html']) {
+    const content = readFile(file);
+    for (const m of content.matchAll(/(?<=[{;\s])outline(?:-color)?:[^;{}]*var\(--sui-[a-z]+-soft\b/g)) {
+      fail(`${file}:${lineAt(content, m.index)} outline uses a -soft token (use --sui-blue-focus)`);
+      faintRings++;
+    }
+  }
+  if (faintRings === 0) pass();
 }
 
 

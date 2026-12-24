@@ -1,6 +1,6 @@
 /*!
  * SUI Icons — Companion Stylesheet
- * Version: 3.5.3
+ * Version: 3.5.4
  * Part of the Speyer UI System (SUI)
  * https://github.com/adrianspeyer/speyer-ui
  *
@@ -118,7 +118,7 @@
 }
 
 .sui-icon-btn:focus-visible {
-  outline: 2px solid var(--sui-blue-focus, #60a5fa);
+  outline: 2px solid var(--sui-blue-focus, #2563eb);
   outline-offset: 2px;
 }
 

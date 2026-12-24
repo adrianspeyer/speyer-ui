@@ -1,6 +1,6 @@
 /*!
  * Speyer UI System (SUI) — Components
- * Version: 3.5.3
+ * Version: 3.5.4
  * https://github.com/adrianspeyer/speyer-ui
  *
  * Reusable component classes built on SUI design tokens.
@@ -64,7 +64,7 @@ code {
 a { color: var(--sui-blue-primary); text-decoration: none; }
 a:hover { text-decoration: underline; }
 a:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 
@@ -428,7 +428,7 @@ kbd,
 }
 
 .sui-tab:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 
@@ -496,7 +496,7 @@ kbd,
 }
 .sui-card-interactive:active { transform: translateY(0); }
 .sui-card-interactive:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 
@@ -564,7 +564,7 @@ kbd,
 .sui-btn:active { transform: translateY(0); }
 
 .sui-btn:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 
@@ -701,7 +701,7 @@ kbd,
 .sui-input::placeholder { color: var(--sui-text-muted); }
 
 .sui-input:focus {
-  outline: none;
+  outline: 3px solid transparent; /* visible in forced-colours mode */
   border-color: var(--sui-blue-primary);
   box-shadow: 0 0 0 3px var(--sui-blue-soft);
 }
@@ -765,7 +765,7 @@ kbd,
 }
 
 .sui-select:focus {
-  outline: none;
+  outline: 3px solid transparent; /* visible in forced-colours mode */
   border-color: var(--sui-blue-primary);
   box-shadow: 0 0 0 3px var(--sui-blue-soft);
 }
@@ -828,7 +828,7 @@ textarea.sui-input {
 }
 
 .sui-input-action .sui-btn:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 
@@ -894,7 +894,7 @@ textarea.sui-input {
 }
 
 .sui-toggle input:focus-visible + .sui-toggle-track {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 
@@ -1464,7 +1464,7 @@ textarea.sui-input {
 }
 
 .sui-page-btn:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 
@@ -1530,7 +1530,7 @@ textarea.sui-input {
 .sui-accordion-trigger:hover { background: var(--sui-bg-elevated); }
 
 .sui-accordion-trigger:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: -3px;
 }
 
@@ -1616,7 +1616,7 @@ textarea.sui-input {
 }
 
 .sui-dropdown-item:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: -3px;
 }
 
@@ -1755,7 +1755,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
 }
 
 .sui-modal-close:hover { background: var(--sui-bg-elevated); color: var(--sui-text-primary); }
-.sui-modal-close:focus-visible { outline: 3px solid var(--sui-blue-soft); outline-offset: 2px; }
+.sui-modal-close:focus-visible { outline: 3px solid var(--sui-blue-focus); outline-offset: 2px; }
 .sui-modal-close svg { width: 20px; height: 20px; }
 
 .sui-modal-body {
@@ -2035,7 +2035,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
   cursor: pointer;
 }
 .sui-table-interactive tbody tr:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: -3px;
 }
 
@@ -2220,7 +2220,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
   text-decoration: none;
 }
 .sui-nav-link:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 .sui-nav-link[aria-current="page"] {
@@ -2560,7 +2560,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
 }
 
 .sui-segment:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 
@@ -2612,7 +2612,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
 }
 
 .sui-chip-remove:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 1px;
 }
 
@@ -2938,7 +2938,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
   color: var(--sui-blue-primary);
 }
 .sui-toolbar-btn:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 1px;
 }
 
@@ -2988,7 +2988,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
   color: var(--sui-text-primary);
 }
 .sui-dropzone:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 .sui-dropzone svg {
@@ -3243,7 +3243,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
 }
 
 .sui-sidenav-link:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: -3px;
   border-radius: var(--sui-radius-sm);
 }
@@ -3279,7 +3279,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
 }
 
 .sui-sidenav-toggle:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: 2px;
 }
 
@@ -3351,7 +3351,7 @@ dialog.sui-dialog-wide { max-width: 720px; }
 }
 
 .sui-sidenav-group-toggle:focus-visible {
-  outline: 3px solid var(--sui-blue-soft);
+  outline: 3px solid var(--sui-blue-focus);
   outline-offset: -3px;
   border-radius: var(--sui-radius-sm);
 }
@@ -3550,6 +3550,8 @@ dialog.sui-dialog-wide { max-width: 720px; }
 
   .sui-input,
   .sui-select { border-width: 2px; }
+  .sui-input:focus,
+  .sui-select:focus { box-shadow: 0 0 0 3px var(--sui-blue-focus); }
 
   .sui-btn-outline,
   .sui-btn-ghost { border-width: 2px; }

@@ -2,7 +2,7 @@
 
 A lightweight, batteries-included design system that treats accessibility as architecture, not afterthought. 538 purpose-built icons. Colour-blind friendly, mobile-first, AI-ready. Made in Canada 🇨🇦
 
-**v3.5.3** · ~98.3 KiB minified core · 538 icons · WCAG 2.1 AA · Zero runtime dependencies · [Live Demo →](https://adrianspeyer.github.io/speyer-ui/) · [Icon Browser →](https://adrianspeyer.github.io/speyer-ui/icons.html)
+**v3.5.4** · ~98.3 KiB minified core · 538 icons · WCAG 2.1 AA · Zero runtime dependencies · [Live Demo →](https://adrianspeyer.github.io/speyer-ui/) · [Icon Browser →](https://adrianspeyer.github.io/speyer-ui/icons.html)
 
 ---
 
@@ -58,7 +58,7 @@ SUI is built for SaaS teams who need a design system that works without a build 
 </script>
 ```
 
-Pin a version for production: replace `@latest` with `@3.5.3`.
+Pin a version for production: replace `@latest` with `@3.5.4`.
 
 ### Starter Template
 
@@ -69,13 +69,13 @@ Pin a version for production: replace `@latest` with `@3.5.3`.
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My App</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.3/dist/sui-tokens.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.3/dist/sui-components.min.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.3/dist/sui-icons.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.4/dist/sui-tokens.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.4/dist/sui-components.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.4/dist/sui-icons.min.css">
 </head>
 <body>
   <script defer>
-    fetch('https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.3/dist/sui-icons.min.svg')
+    fetch('https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.4/dist/sui-icons.min.svg')
       .then(r => r.text())
       .then(svg => { const d = document.createElement('div'); d.style.display = 'none'; d.innerHTML = svg; document.body.prepend(d); });
   </script>
@@ -86,7 +86,7 @@ Pin a version for production: replace `@latest` with `@3.5.3`.
       Get Started
     </button>
   </main>
-  <script src="https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.3/dist/sui.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/adrianspeyer/speyer-ui@3.5.4/dist/sui.min.js" defer></script>
 </body>
 </html>
 ```
@@ -101,8 +101,8 @@ Sizes are for the matching minified files in `dist/`, before HTTP compression (1
 
 | File | Purpose | Minified size |
 |------|---------|------|
-| `sui-tokens.css` | Design tokens — colours, spacing, typography, shadows, z-index | ~5.6 KiB |
-| `sui-components.css` | All component classes — buttons, cards, badges, tables, and more | ~63.3 KiB |
+| `sui-tokens.css` | Design tokens — colours, spacing, typography, shadows, z-index | ~5.5 KiB |
+| `sui-components.css` | All component classes — buttons, cards, badges, tables, and more | ~63.4 KiB |
 | `sui.js` | Interactive toolkit — modals, toasts, dropdowns, tooltips, accordion | ~29.4 KiB |
 | `sui-icons.css` *(optional)* | Companion stylesheet for the 538-icon SVG sprite | ~1.8 KiB |
 
@@ -294,9 +294,9 @@ Full reference with code examples: [docs/javascript-api.md](docs/javascript-api.
 
 ## Accessibility
 
-SUI maintains WCAG 2.1 AA compliance as an architectural requirement. The preflight validator (`scripts/preflight.js`) runs before every build. The current baseline is 82 passing checks and six documented focus-contrast advisories:
+SUI maintains WCAG 2.1 AA compliance as an architectural requirement. The preflight validator (`scripts/preflight.js`) runs before every build. The current baseline is 127 passing checks with no advisories:
 
-- **Contrast:** 40+ foreground/background token pairs in both themes, P1–P3 error tiers
+- **Contrast:** 40+ foreground/background token pairs in both themes, including focus rings and high-contrast overrides
 - **HTML/ARIA:** 15 axe-core rules including button-name, link-name, heading-order, aria-hidden-focus
 - **Encoding:** Scans source files for mojibake patterns
 - **Version consistency:** Checks all files agree on the version number
@@ -349,14 +349,14 @@ Extended documentation lives in the `docs/` folder:
 ### Build
 
 ```bash
-npm install
+npm ci           # Installs the locked tool versions
 npm test         # Regression tests
 npm run build    # Runs preflight validator + minifies to dist/
 ```
 
 ### Preflight Validator
 
-The preflight script (`scripts/preflight.js`) checks contrast, HTML/ARIA, versions, assets, and documentation consistency. It must pass with 0 failures before any release. Advisory warnings (focus ring AAA contrast) are expected and documented.
+The preflight script (`scripts/preflight.js`) checks contrast, HTML/ARIA, versions, assets, and documentation consistency. It must pass with 0 failures before any release. That includes 3:1 focus-ring contrast (WCAG 1.4.11) and the high-contrast token overrides.
 
 ```bash
 npm run preflight
@@ -379,7 +379,7 @@ Run `npm run axe` and `npm run axe -- icons.html` for the jsdom accessibility ch
 
 ### CDN Usage
 
-SUI is distributed via [jsDelivr](https://www.jsdelivr.com/). Files in `dist/` are the production assets. Use `@latest` for development, pin `@3.5.3` for production.
+SUI is distributed via [jsDelivr](https://www.jsdelivr.com/). Files in `dist/` are the production assets. Use `@latest` for development, pin `@3.5.4` for production.
 
 ### Versioning
 
